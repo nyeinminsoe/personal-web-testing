@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyein Min Soe — Portfolio & Essays</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <strong>Nyein Min Soe</strong>
+      <nav class="site-nav">
+        <a href="#about">About</a>
+        <a href="#articles">Articles</a>
+      </nav>
+    </header>
+
+    <main class="content-stack">
+      <!-- Block 1: Poem Box -->
+      <section class="poem-box">
+        <blockquote id="poem-display" class="poem-text"></blockquote>
+      </section>
+
+      <!-- Block 2: About Me -->
+      <section id="about" class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">About Me</h2>
+        </div>
+        <p class="about-prose">
+          Learning numbers, helping others, and knowing better.
+        </p>
+      </section>
+
+      <!-- Block 3: Experience -->
+      <section id="experience" class="section-block">
+        <div>
+          <h2 class="section-title"> Experience </h2>
+        </div>
+        <div id="experience-list" class="experience-list"></div>
+      </section>    
+
+      <!-- Block 4: Articles -->
+      <section id="articles" class="section-block">
+        <div class="section-header">
+          <h2 class="section-title"> Essays </h2>
+        </div>
+        <div id="article-list" class="article-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    fetch('./notes.json')
+      .then(res => {
+        if (!res.ok) throw new Error(`Failed to load notes.json (${res.status})`);
+        return res.json();
+      })
+      .then(data => {
+        // 1. Load Poem
+        document.getElementById('poem-display').textContent = `“${data.poem}”`;
+
+        // 2. Load Experience
+        const experience_list = document.getElementById('experience-list');
+        experience_list.innerHTML = data.experiences.map(item => `
+          <article class="experience-card">
+            <div class="experience-meta">
+              <span>${item.datefrom} – ${item.dateto}</span>
+            </div>
+            <h3>${item.position} — ${item.organization}</h3>
+            <ul class="experience-description">
+              ${item.description.map(line => `<li>${line}</li>`).join('')}
+            </ul>
+          </article>
+        `).join('');
+
+        // 3. Load Articles
+        const article_list = document.getElementById('article-list');
+        article_list.innerHTML = data.articles.map(item => `
+          <article class="article-card">
+            <div class="article-meta">
+              <span>${item.date}</span>
+            </div>
+            <h3><a href="${item.link}">${item.title}</a></h3>
+            <p>${item.summary}</p>
+          </article>
+        `).join('');
+      })
+      .catch(err => console.error(err));
+  </script>
+</body>
+</html>
