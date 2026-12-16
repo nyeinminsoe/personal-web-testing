@@ -60,7 +60,7 @@
 .experience-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-inline: 5px double color-mix(in srgb, var(--accent-primary) 60%, transparent);
+  border-inline: 3px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
   border-radius: 6px;
   padding: 1.25rem 1.5rem;
 }
@@ -104,7 +104,7 @@
 .article-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-inline: 5px double color-mix(in srgb, var(--accent-primary) 60%, transparent);
+  border-inline: 3px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
   border-radius: 6px;
   padding: 1.25rem 1.5rem;
 }
