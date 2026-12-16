@@ -1,0 +1,23 @@
+:root {
+  /* Brand Colors */
+  --bg-ground: #F6F3EC;        /* Unbleached Linen */
+  --bg-surface: #EDE8DD;       /* Draft Parchment */
+  --ink-primary: #1D2226;      /* Iron Gall */
+  --accent-primary: #234E42;   /* Highland Spruce */
+  --accent-secondary: #A84A28; /* Terracotta Rust */
+  --ink-muted: #5A656E;        /* Slate Zinc */
+  --border-subtle: color-mix(in srgb, var(--ink-muted) 22%, transparent);
+
+  /* Fonts */
+  --font-essay: 'Newsreader', Georgia, serif;
+  --font-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Sizes & Spacing */
+  --text-base: 1rem;
+  --text-essay: 1.15rem;
+  --text-poem: 1.35rem;
+  --text-meta: 0.8125rem;
+  --text-tag: 1.5rem;
+  --measure: 66ch;
+}
